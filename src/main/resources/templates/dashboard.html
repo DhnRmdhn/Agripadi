@@ -3,167 +3,57 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AgriPadi - Dashboard Produksi</title>
+  <title>Dashboard - AgriPadi</title>
   <link rel="stylesheet" href="/static/style.css">
 </head>
-<body>
+<body data-page="dashboard">
   <div class="app-shell">
     <header class="topbar">
-      <a class="brand" href="/" aria-label="AgriPadi dashboard">
-        <span class="brand-mark" aria-hidden="true">A</span>
-        <span>
-          <strong>AgriPadi</strong>
-          <small>Manajemen Produksi Padi</small>
-        </span>
-      </a>
-      <div class="topbar-actions">
-        <span class="period-pill" id="period-label">Memuat periode...</span>
-        <button class="button button-primary" type="button" id="open-add">
-          <span aria-hidden="true">+</span> Tambah Lahan
-        </button>
-      </div>
+      <a class="brand" href="/dashboard"><span class="brand-mark">A</span><span><strong>AgriPadi</strong><small>Manajemen Produksi Padi</small></span></a>
+      <nav class="main-nav">
+        <a href="/dashboard" class="active">Dashboard</a>
+        <a href="/fields">Daftar Lahan</a>
+        <a href="/cost?from=navbar">Biaya</a>
+        <a href="/harvest">Panen</a>
+        <a href="/sales">Penjualan</a>
+        <a href="/warehouse">Gudang</a>
+        <a href="/about">About</a>
+      </nav>
+      <button class="button button-secondary" type="button" data-action="logout">Keluar</button>
     </header>
-
     <main>
       <section class="page-heading">
-        <div>
-          <p class="eyebrow">DASHBOARD PRODUKSI</p>
-          <h1>Ringkasan Operasional Padi</h1>
-          <p>Monitor produksi, biaya, stok, kebutuhan input, dan pencapaian target dalam satu halaman.</p>
-        </div>
-        <button class="button button-secondary" type="button" id="toggle-parameter">
-          Atur Target &amp; Distribusi
-        </button>
+        <div><p class="eyebrow">DASHBOARD PRODUKSI</p><h1>Ringkasan Operasional</h1><p>Monitor produksi, biaya, distribusi, stok, dan pencapaian target.</p></div>
+        <button class="button button-secondary" type="button" id="toggle-parameter">Atur Target &amp; Distribusi</button>
       </section>
-
       <section class="parameter-panel" id="parameter-panel" hidden>
         <form id="parameter-form" class="parameter-form">
-          <label>
-            Target Panen (kg)
-            <input id="target-input" name="targetPanenKg" type="number" min="1" step="100" required>
-          </label>
-          <label>
-            Persentase Distribusi (%)
-            <input id="distribution-input" name="persenDistribusi" type="number" min="0" max="100" step="1" required>
-          </label>
+          <label>Target Panen (kg)<input id="target-input" type="number" min="1" step="1" required></label>
+          <label>Persentase Distribusi (%)<input id="distribution-input" type="number" min="1" max="100" step="1" required></label>
           <button class="button button-primary" type="submit">Simpan Parameter</button>
         </form>
       </section>
-
-      <section class="stat-grid" aria-label="Ringkasan statistik">
-        <article class="stat-card">
-          <span class="stat-icon">P</span>
-          <span class="stat-label">Total Panen</span>
-          <strong id="stat-panen">-</strong>
-          <small id="stat-area">Luas lahan - ha</small>
-        </article>
-        <article class="stat-card">
-          <span class="stat-icon">B</span>
-          <span class="stat-label">Total Biaya</span>
-          <strong id="stat-biaya">-</strong>
-          <small>Biaya periode aktif</small>
-        </article>
-        <article class="stat-card">
-          <span class="stat-icon">R</span>
-          <span class="stat-label">Pendapatan</span>
-          <strong id="stat-pendapatan">-</strong>
-          <small>Penjualan tercatat</small>
-        </article>
-        <article class="stat-card">
-          <span class="stat-icon">L</span>
-          <span class="stat-label">Laba Bersih</span>
-          <strong id="stat-laba">-</strong>
-          <small>Pendapatan - biaya</small>
-        </article>
-        <article class="stat-card">
-          <span class="stat-icon">D</span>
-          <span class="stat-label">Distribusi</span>
-          <strong id="stat-distribusi">-</strong>
-          <small id="stat-distribusi-percent">Alokasi pasar -%</small>
-        </article>
-        <article class="stat-card">
-          <span class="stat-icon">S</span>
-          <span class="stat-label">Stok Gudang</span>
-          <strong id="stat-stok">-</strong>
-          <small id="stat-gudang">Rekomendasi penyimpanan</small>
-        </article>
-        <article class="stat-card">
-          <span class="stat-icon">I</span>
-          <span class="stat-label">Kebutuhan Input</span>
-          <strong id="stat-input">-</strong>
-          <small id="stat-benih">Benih - kg</small>
-        </article>
-        <article class="stat-card stat-card-accent">
-          <span class="stat-icon">T</span>
-          <span class="stat-label">Status Target</span>
-          <strong id="stat-target">-</strong>
-          <small id="stat-target-detail">Memuat proyeksi...</small>
-        </article>
+      <section class="stat-grid">
+        <article class="stat-card"><span class="stat-icon">P</span><span class="stat-label">Total Panen</span><strong id="stat-panen">-</strong><small id="stat-area">-</small></article>
+        <article class="stat-card"><span class="stat-icon">D</span><span class="stat-label">Total Distribusi</span><strong id="stat-distribusi">-</strong><small>Terjual otomatis</small></article>
+        <article class="stat-card"><span class="stat-icon">S</span><span class="stat-label">Stok Gudang</span><strong id="stat-stok">-</strong><small id="stat-gudang">-</small></article>
+        <article class="stat-card"><span class="stat-icon">B</span><span class="stat-label">Total Biaya</span><strong id="stat-biaya">-</strong><small>Periode aktif</small></article>
+        <article class="stat-card"><span class="stat-icon">R</span><span class="stat-label">Pendapatan</span><strong id="stat-pendapatan">-</strong><small>Penjualan tercatat</small></article>
+        <article class="stat-card"><span class="stat-icon">L</span><span class="stat-label">Laba Bersih</span><strong id="stat-laba">-</strong><small>Pendapatan - biaya</small></article>
+        <article class="stat-card"><span class="stat-icon">I</span><span class="stat-label">Kebutuhan Input</span><strong id="stat-input">-</strong><small id="stat-benih">-</small></article>
+        <article class="stat-card stat-card-accent"><span class="stat-icon">T</span><span class="stat-label">Status Target</span><strong id="stat-target">-</strong><small id="stat-target-detail">-</small></article>
       </section>
-
-      <section class="storage-banner">
+      <section class="panel quick-link-panel">
         <div>
-          <span class="storage-kicker">REKOMENDASI LOGISTIK</span>
-          <strong id="storage-name">Menentukan fasilitas...</strong>
-          <p id="storage-detail">Sistem menghitung fasilitas dari sisa stok yang tersedia.</p>
+          <p class="eyebrow">MANAJEMEN LAHAN</p>
+          <h2>Kelola Daftar Lahan</h2>
+          <p class="muted">Tambah, ubah, atau hapus lahan pada halaman khusus daftar lahan.</p>
         </div>
-        <div class="storage-values">
-          <span>Target Panen <strong id="storage-target">-</strong></span>
-          <span>Distribusi <strong id="storage-distribution">-</strong></span>
-        </div>
-      </section>
-
-      <section class="field-section">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">MANAJEMEN LAHAN</p>
-            <h2>Daftar Lahan Pertanian</h2>
-          </div>
-          <span id="field-count">0 lahan terdaftar</span>
-        </div>
-        <div class="field-list" id="field-list">
-          <div class="empty-state">Memuat data lahan...</div>
-        </div>
+        <a class="button button-primary" href="/fields">Buka Daftar Lahan</a>
       </section>
     </main>
   </div>
-
-  <dialog class="modal" id="lahan-modal">
-    <form method="dialog" class="modal-card" id="lahan-form">
-      <div class="modal-heading">
-        <div>
-          <p class="eyebrow">DATA LAHAN</p>
-          <h2 id="modal-title">Tambah Lahan</h2>
-        </div>
-        <button class="icon-button" type="button" id="close-modal" aria-label="Tutup">&times;</button>
-      </div>
-      <input id="lahan-id" name="id" type="hidden">
-      <label>
-        Nama Lahan
-        <input id="lahan-name" name="nama" type="text" maxlength="80" required>
-      </label>
-      <div class="form-row">
-        <label>
-          Luas Lahan (Ha)
-          <input id="lahan-area" name="luasHa" type="number" min="0.01" step="0.01" required>
-        </label>
-        <label>
-          Lokasi
-          <input id="lahan-location" name="lokasi" type="text" maxlength="80">
-        </label>
-      </div>
-      <label>
-        Keterangan
-        <textarea id="lahan-description" name="keterangan" rows="3" maxlength="180"></textarea>
-      </label>
-      <div class="modal-actions">
-        <button class="button button-secondary" type="button" id="cancel-modal">Batal</button>
-        <button class="button button-primary" type="submit">Simpan Lahan</button>
-      </div>
-    </form>
-  </dialog>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div id="toast" class="toast" role="status"></div>
   <script src="/static/app.js" defer></script>
 </body>
 </html>

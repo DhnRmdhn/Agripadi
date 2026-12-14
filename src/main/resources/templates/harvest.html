@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panen - AgriPadi</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body data-page="harvest">
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/dashboard">
+        <span class="brand-mark">A</span>
+        <span>
+          <strong>AgriPadi</strong>
+          <small>Manajemen Produksi Padi</small>
+        </span>
+      </a>
+      <nav class="main-nav">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/fields">Daftar Lahan</a>
+        <a href="/cost?from=navbar">Biaya</a>
+        <a href="/harvest" class="active">Panen</a>
+        <a href="/sales">Penjualan</a>
+        <a href="/warehouse">Gudang</a>
+        <a href="/about">About</a>
+      </nav>
+      <button class="button button-secondary" type="button" data-action="logout">Keluar</button>
+    </header>
+
+    <main>
+      <section class="page-heading">
+        <div>
+          <p class="eyebrow">Tempat Mencatat Hasil Panenmu &amp; Distribusi Otomatis</p>
+          <h1>Catat Hasil Panen</h1>
+          <p>Bagian distribusi akan otomatis dijual berdasarkan persentase aktif.</p>
+        </div>
+      </section>
+
+      <section class="content-grid">
+        <form id="harvest-form" class="panel form-stack">
+          <h2>Input Panen</h2>
+
+          <label>
+            Lahan
+            <select id="harvest-lahan" required></select>
+          </label>
+
+          <label>
+            Jumlah Panen (kg)
+            <input id="harvest-quantity" type="number" min="1" step="1" required>
+          </label>
+
+          <label>
+            Kualitas Padi
+            <select id="harvest-quality" required></select>
+          </label>
+
+          <label>
+            Harga Jual Otomatis / kg
+            <input id="harvest-price" type="number" min="1" step="1" required>
+          </label>
+
+          <p class="info-text" id="harvest-distribution">
+            Distribusi akan dihitung dari parameter aktif.
+          </p>
+          <button class="button button-primary" type="submit">Simpan Panen</button>
+        </form>
+
+        <section class="panel">
+          <h2>Riwayat Panen</h2>
+          <div id="harvest-list" class="card-list"></div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

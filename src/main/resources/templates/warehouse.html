@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gudang - AgriPadi</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body data-page="warehouse">
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/dashboard">
+        <span class="brand-mark">A</span>
+        <span>
+          <strong>AgriPadi</strong>
+          <small>Manajemen Produksi Padi</small>
+        </span>
+      </a>
+      <nav class="main-nav">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/fields">Daftar Lahan</a>
+        <a href="/cost?from=navbar">Biaya</a>
+        <a href="/harvest">Panen</a>
+        <a href="/sales">Penjualan</a>
+        <a href="/warehouse" class="active">Gudang</a>
+        <a href="/about">About</a>
+      </nav>
+      <button class="button button-secondary" type="button" data-action="logout">Keluar</button>
+    </header>
+
+    <main>
+      <section class="page-heading">
+        <div>
+          <p class="eyebrow">STOK GUDANG</p>
+          <h1>Inventaris Padi</h1>
+          <p>Total stok dan berat setiap kualitas padi yang tersisa.</p>
+        </div>
+      </section>
+
+      <section class="warehouse-total panel">
+        <span>Total Stok Gudang</span>
+        <strong id="warehouse-total">-</strong>
+      </section>
+
+      <section id="warehouse-list" class="stat-grid"></section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

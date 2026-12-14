@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About - AgriPadi</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body data-page="about">
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/dashboard">
+        <span class="brand-mark">A</span>
+        <span>
+          <strong>AgriPadi</strong>
+          <small>Manajemen Produksi Padi</small>
+        </span>
+      </a>
+      <nav class="main-nav">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/fields">Daftar Lahan</a>
+        <a href="/cost?from=navbar">Biaya</a>
+        <a href="/harvest">Panen</a>
+        <a href="/sales">Penjualan</a>
+        <a href="/warehouse">Gudang</a>
+        <a href="/about" class="active">About</a>
+      </nav>
+      <button class="button button-secondary" type="button" data-action="logout">Keluar</button>
+    </header>
+
+    <main>
+      <section class="page-heading">
+        <div>
+          <p class="eyebrow">TENTANG AGRIPADI</p>
+          <h1>Sistem Manajemen Produksi Padi Terpadu</h1>
+          <p>
+            AgriPadi membantu pengelola lahan memantau proses produksi padi dari pencatatan
+            lahan hingga stok gudang dan penjualan.
+          </p>
+        </div>
+      </section>
+
+      <section class="about-grid">
+        <article class="panel">
+          <h2>Tujuan Aplikasi</h2>
+          <p>
+            AgriPadi menyatukan data lahan, biaya produksi, hasil panen, distribusi,
+            penjualan, dan inventaris dalam satu tampilan. Sistem ini membantu pengelola
+            melihat produktivitas, laba, kebutuhan input, serta pencapaian target secara
+            lebih konsisten.
+          </p>
+        </article>
+
+        <article class="panel">
+          <h2>Penjelasan Fitur</h2>
+          <p>
+            <strong>Dashboard:</strong> ringkasan produksi, biaya, pendapatan, laba,
+            distribusi, stok, dan status target.
+          </p>
+          <p>
+            <strong>Daftar Lahan:</strong> menambah, mengubah, menghapus, serta melihat
+            detail produktivitas dan distribusi setiap lahan.
+          </p>
+          <p>
+            <strong>Biaya:</strong> mencatat pupuk, tenaga kerja, dan perawatan.
+          </p>
+        </article>
+
+        <article class="panel">
+          <h2>Alur Produksi</h2>
+          <p>
+            <strong>Panen:</strong> memilih lahan dan kualitas padi, kemudian mencatat
+            berat hasil panen.
+          </p>
+          <p>
+            <strong>Distribusi:</strong> bagian hasil panen sesuai persentase aktif
+            otomatis dijual.
+          </p>
+          <p>
+            <strong>Penjualan:</strong> menjual sisa stok gudang menggunakan patokan
+            harga kualitas padi.
+          </p>
+          <p>
+            <strong>Gudang:</strong> melihat total stok dan berat GKP, GKG, serta GKL.
+          </p>
+        </article>
+      </section>
+
+      <section class="panel about-summary">
+        <h2>Bagaimana AgriPadi Digunakan</h2>
+        <p>
+          Pengguna mulai dengan mengatur target dan persentase distribusi pada dashboard.
+          Data lahan dikelola pada halaman Daftar Lahan. Biaya produksi dicatat pada halaman
+          Biaya, lalu hasil panen dicatat pada halaman Panen. Bagian distribusi akan otomatis
+          tercatat sebagai penjualan, sementara sisanya masuk gudang. Sisa stok gudang dapat
+          dijual pada halaman Penjualan dan dipantau pada halaman Gudang.
+        </p>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

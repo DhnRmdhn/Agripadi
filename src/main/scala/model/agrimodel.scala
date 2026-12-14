@@ -46,7 +46,8 @@ case class Panen(
   periodeId: String,
   lahanId: String,
   tanggalPanen: LocalDate,
-  jumlahKg: Double
+  jumlahKg: Double,
+  qualityCode: String = "GKP"
 )
 
 case class Penjualan(
@@ -54,7 +55,9 @@ case class Penjualan(
   panenId: String,
   tanggal: LocalDate,
   jumlahKg: Double,
-  hargaPerKg: Double
+  hargaPerKg: Double,
+  qualityCode: String = "GKP",
+  jenisPenjualan: String = "manual"
 ):
   def nilaiPenjualan: Double = jumlahKg * hargaPerKg
 
@@ -67,4 +70,12 @@ case class AppState(
   daftarPenjualan: List[Penjualan],
   targetPanenKg: Double = 10000.0,
   persenDistribusi: Double = 50.0
+)
+
+case class QualityPrice(
+  code: String,
+  name: String,
+  pricePerKg: Double,
+  month: Int,
+  year: Int
 )

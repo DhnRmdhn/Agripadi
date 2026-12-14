@@ -12,6 +12,7 @@ lazy val root = project
 
     libraryDependencies ++= Seq(
       "com.lihaoyi" %% "cask" % "0.9.7",
+      "org.xerial" % "sqlite-jdbc" % "3.45.3.0",
       "org.scalameta" %% "munit" % "1.3.6" % Test
     )
   )

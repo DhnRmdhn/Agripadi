@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Biaya - AgriPadi</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body data-page="cost">
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/dashboard">
+        <span class="brand-mark">A</span>
+        <span>
+          <strong>AgriPadi</strong>
+          <small>Manajemen Produksi Padi</small>
+        </span>
+      </a>
+      <nav class="main-nav">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/fields">Daftar Lahan</a>
+        <a href="/cost?from=navbar" class="active">Biaya</a>
+        <a href="/harvest">Panen</a>
+        <a href="/sales">Penjualan</a>
+        <a href="/warehouse">Gudang</a>
+        <a href="/about">About</a>
+      </nav>
+      <button class="button button-secondary" type="button" data-action="logout">Keluar</button>
+    </header>
+
+    <main>
+      <section class="page-heading">
+        <div>
+          <p class="eyebrow">Catat Detail Biaya yang Keluar Di Setiap Lahanmu</p>
+          <h1>Biaya Produksi</h1>
+          <p>Catat pupuk, tenaga kerja, dan perawatan, lalu lihat rinciannya.</p>
+        </div>
+      </section>
+
+      <section class="content-grid">
+        <form id="cost-form" class="panel form-stack">
+          <h2>Catat Biaya</h2>
+
+          <label>
+            Lahan
+            <select id="cost-lahan">
+              <option value="">Biaya umum / non-lahan</option>
+            </select>
+          </label>
+
+          <label>
+            Kategori
+            <select id="cost-category">
+              <option value="pupuk">Pupuk</option>
+              <option value="tenagaKerja">Tenaga Kerja</option>
+              <option value="perawatan">Perawatan</option>
+            </select>
+          </label>
+
+          <div id="cost-pupuk" class="form-row">
+            <label>
+              Jumlah (kg)
+              <input id="cost-pupuk-quantity" type="number" min="1" step="1" required>
+            </label>
+            <label>
+              Harga/kg
+              <input id="cost-pupuk-price" type="number" min="1" step="1" required>
+            </label>
+          </div>
+
+          <div id="cost-work" class="form-row" hidden>
+            <label>
+              Jumlah Hari
+              <input id="cost-work-days" type="number" min="1" step="1">
+            </label>
+            <label>
+              Upah/Hari
+              <input id="cost-work-wage" type="number" min="1" step="1">
+            </label>
+          </div>
+
+          <div id="cost-care" hidden>
+            <label>
+              Nominal
+              <input id="cost-care-nominal" type="number" min="1" step="1">
+            </label>
+          </div>
+
+          <label>
+            Keterangan
+            <input id="cost-description" type="text">
+          </label>
+
+          <button class="button button-primary" type="submit">Simpan Biaya</button>
+        </form>
+
+        <section class="panel">
+          <div class="section-heading">
+            <h2>Rincian Biaya</h2>
+            <span id="cost-count">0 transaksi</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tanggal</th>
+                  <th>Lahan</th>
+                  <th>Kategori</th>
+                  <th>Keterangan</th>
+                  <th>Nominal</th>
+                </tr>
+              </thead>
+              <tbody id="cost-list"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

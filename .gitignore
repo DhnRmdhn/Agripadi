@@ -15,6 +15,10 @@ project/local-plugins.sbt
 .sbt-scripted/
 local.sbt
 
+# AgriPadi runtime database and Scala CLI cache
+data/*.db
+src/main/scala/.scala-build/
+
 # Bloop
 .bsp
 

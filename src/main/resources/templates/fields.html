@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daftar Lahan - AgriPadi</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body data-page="fields">
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/dashboard"><span class="brand-mark">A</span><span><strong>AgriPadi</strong><small>Manajemen Produksi Padi</small></span></a>
+      <nav class="main-nav">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/fields" class="active">Daftar Lahan</a>
+        <a href="/cost?from=navbar">Biaya</a>
+        <a href="/harvest">Panen</a>
+        <a href="/sales">Penjualan</a>
+        <a href="/warehouse">Gudang</a>
+        <a href="/about">About</a>
+      </nav>
+      <button class="button button-secondary" type="button" data-action="logout">Keluar</button>
+    </header>
+    <main>
+      <section class="page-heading">
+        <div>
+          <p class="eyebrow">MANAJEMEN LAHAN</p>
+          <h1>Daftar Lahan Pertanian</h1>
+          <p>Kelola data lahan, luas area, lokasi, produktivitas, distribusi, dan laba bersih.</p>
+        </div>
+        <button class="button button-primary" type="button" id="open-lahan">Tambah Lahan</button>
+      </section>
+      <section class="field-list" id="field-list"></section>
+    </main>
+  </div>
+
+  <dialog class="modal" id="lahan-modal">
+    <form class="modal-card" id="lahan-form">
+      <div class="modal-heading">
+        <div><p class="eyebrow">DATA LAHAN</p><h2 id="lahan-modal-title">Tambah Lahan</h2></div>
+        <button class="icon-button" type="button" data-close="lahan-modal">&times;</button>
+      </div>
+      <input id="lahan-id" type="hidden">
+      <label>Nama Lahan<input id="lahan-name" type="text" required></label>
+      <div class="form-row">
+        <label>Luas (Ha)<input id="lahan-area" type="number" min="1" step="1" required></label>
+        <label>Lokasi<input id="lahan-location" type="text"></label>
+      </div>
+      <label>Keterangan<textarea id="lahan-description" rows="3"></textarea></label>
+      <div class="modal-actions">
+        <button class="button button-secondary" type="button" data-close="lahan-modal">Batal</button>
+        <button class="button button-primary" type="submit">Simpan</button>
+      </div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

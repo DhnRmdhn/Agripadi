@@ -76,13 +76,13 @@ object AgriLogic:
 
   def tambahLahan(state: AppState, lahan: Lahan): Either[String, AppState] =
     if lahan.nama.isBlank then Left("Nama lahan wajib diisi.")
-    else if lahan.luasHa <= 0 then Left("Luas lahan harus lebih dari 0 Ha.")
+    else if lahan.luasHa < 1 then Left("Luas lahan minimal 1 Ha.")
     else Right(state.copy(daftarLahan = state.daftarLahan :+ lahan))
 
   def ubahLahan(state: AppState, lahan: Lahan): Either[String, AppState] =
     if !state.daftarLahan.exists(_.id == lahan.id) then Left(s"Lahan ID '${lahan.id}' tidak ditemukan.")
     else if lahan.nama.isBlank then Left("Nama lahan wajib diisi.")
-    else if lahan.luasHa <= 0 then Left("Luas lahan harus lebih dari 0 Ha.")
+    else if lahan.luasHa < 1 then Left("Luas lahan minimal 1 Ha.")
     else Right(state.copy(daftarLahan = state.daftarLahan.map(existing => if existing.id == lahan.id then lahan else existing)))
 
   def hapusLahan(state: AppState, idLahan: String): Either[String, AppState] =
@@ -91,8 +91,12 @@ object AgriLogic:
 
   def catatBiaya(state: AppState, biaya: Biaya): Either[String, AppState] =
     val lahanValid = biaya.lahanId.forall(id => state.daftarLahan.exists(_.id == id))
+    val detailValid = biaya.detail match
+      case KategoriBiaya.Pupuk(kg, harga) => kg >= 1 && harga >= 1
+      case KategoriBiaya.TenagaKerja(hari, upah) => hari >= 1 && upah >= 1
+      case KategoriBiaya.Perawatan(nominal) => nominal >= 1
     if !lahanValid then Left("ID Lahan tidak ditemukan.")
-    else if biaya.hitungTotal < 0 then Left("Nominal atau kuantitas biaya tidak boleh negatif.")
+    else if !detailValid then Left("Nilai biaya dan kuantitas minimal 1.")
     else Right(state.copy(daftarBiaya = state.daftarBiaya :+ biaya))
 
   def biayaPerLahan(state: AppState, lahanId: String): Double =
@@ -100,9 +104,35 @@ object AgriLogic:
     hitungSemua(biayaLahan)(_.hitungTotal).sum
 
   def catatPanen(state: AppState, panen: Panen): Either[String, AppState] =
-    if panen.jumlahKg <= 0 then Left("Jumlah panen harus lebih dari 0 kg.")
+    if panen.jumlahKg < 1 then Left("Jumlah panen harus lebih 1 kg.")
     else if !state.daftarLahan.exists(_.id == panen.lahanId) then Left("ID Lahan tidak valid.")
     else Right(state.copy(daftarPanen = state.daftarPanen :+ panen))
+
+  def catatPanenDanDistribusi(
+    state: AppState,
+    panen: Panen,
+    hargaPerKg: Double,
+    penjualanId: String
+  ): Either[String, AppState] =
+    if hargaPerKg < 1 then Left("Harga per kg minimal 1.")
+    else
+      catatPanen(state, panen).flatMap { stateDenganPanen =>
+        val (jumlahDistribusi, _) = hitungDistribusi(panen.jumlahKg, state.persenDistribusi)
+        if jumlahDistribusi <= 0 then Right(stateDenganPanen)
+        else
+          catatPenjualan(
+            stateDenganPanen,
+            Penjualan(
+              penjualanId,
+              panen.id,
+              panen.tanggalPanen,
+              jumlahDistribusi,
+              hargaPerKg,
+              panen.qualityCode,
+              "otomatis"
+            )
+          )
+      }
 
   def sisaStokPanen(state: AppState, panenId: String): Double =
     val totalBatch = state.daftarPanen.find(_.id == panenId).map(_.jumlahKg).getOrElse(0.0)
@@ -111,7 +141,9 @@ object AgriLogic:
 
   def catatPenjualan(state: AppState, jual: Penjualan): Either[String, AppState] =
     val sisa = sisaStokPanen(state, jual.panenId)
-    if jual.jumlahKg <= 0 || jual.hargaPerKg < 0 then Left("Jumlah kg harus > 0 dan harga tidak boleh negatif.")
+    val qualityValid = state.daftarPanen.find(_.id == jual.panenId).exists(_.qualityCode == jual.qualityCode)
+    if jual.jumlahKg < 1 || jual.hargaPerKg < 1 then Left("Jumlah dan harga per kg harus lebih dari 1.")
+    else if !qualityValid then Left("Kualitas padi tidak sesuai dengan batch panen.")
     else if jual.jumlahKg > sisa then Left(s"Stok panen tidak cukup (sisa: $sisa kg).")
     else Right(state.copy(daftarPenjualan = state.daftarPenjualan :+ jual))
 

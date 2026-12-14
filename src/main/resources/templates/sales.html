@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Penjualan - AgriPadi</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body data-page="sales">
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/dashboard">
+        <span class="brand-mark">A</span>
+        <span>
+          <strong>AgriPadi</strong>
+          <small>Manajemen Produksi Padi</small>
+        </span>
+      </a>
+      <nav class="main-nav">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/fields">Daftar Lahan</a>
+        <a href="/cost?from=navbar">Biaya</a>
+        <a href="/harvest">Panen</a>
+        <a href="/sales" class="active">Penjualan</a>
+        <a href="/warehouse">Gudang</a>
+        <a href="/about">About</a>
+      </nav>
+      <button class="button button-secondary" type="button" data-action="logout">Keluar</button>
+    </header>
+
+    <main>
+      <section class="page-heading">
+        <div>
+          <p class="eyebrow">Tempat Mencatat Penjualan Dari Stok Gudang</p>
+          <h1>Penjualan Stok Gudang</h1>
+          <p>Penjualan manual hanya dapat mengambil sisa stok gudang setelah distribusi otomatis.</p>
+        </div>
+      </section>
+
+      <section class="content-grid">
+        <form id="sales-form" class="panel form-stack">
+          <h2>Catat Penjualan</h2>
+
+          <label>
+            Batch Panen
+            <select id="sales-batch" required></select>
+          </label>
+
+          <label>
+            Jumlah Jual (kg)
+            <input id="sales-quantity" type="number" min="1" step="1" required>
+          </label>
+
+          <label>
+            Kualitas Padi
+            <select id="sales-quality" required></select>
+          </label>
+
+          <label>
+            Harga Patokan / kg
+            <input id="sales-price" type="number" min="1" step="1" required>
+          </label>
+
+          <p class="info-text">
+            Harga patokan diambil dari dataset Desember 2024 dan dapat disesuaikan.
+          </p>
+          <button class="button button-primary" type="submit">Simpan Penjualan</button>
+        </form>
+
+        <section class="panel">
+          <h2>Riwayat Penjualan</h2>
+          <div id="sales-list" class="card-list"></div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
