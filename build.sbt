@@ -8,7 +8,10 @@ lazy val root = project
 
     scalaVersion := scala3Version,
 
-    Compile / run / mainClass := Some("cli.run"),
+    Compile / run / mainClass := Some("web.run"),
 
-    libraryDependencies += "org.scalameta" %% "munit" % "1.3.6" % Test
+    libraryDependencies ++= Seq(
+      "com.lihaoyi" %% "cask" % "0.9.7",
+      "org.scalameta" %% "munit" % "1.3.6" % Test
+    )
   )

@@ -65,5 +65,6 @@ case class AppState(
   daftarBiaya: List[Biaya],
   daftarPanen: List[Panen],
   daftarPenjualan: List[Penjualan],
-  targetPanenKg: Double = 10000.0
+  targetPanenKg: Double = 10000.0,
+  persenDistribusi: Double = 50.0
 )

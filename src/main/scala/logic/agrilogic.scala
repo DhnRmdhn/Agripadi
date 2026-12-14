@@ -79,6 +79,12 @@ object AgriLogic:
     else if lahan.luasHa <= 0 then Left("Luas lahan harus lebih dari 0 Ha.")
     else Right(state.copy(daftarLahan = state.daftarLahan :+ lahan))
 
+  def ubahLahan(state: AppState, lahan: Lahan): Either[String, AppState] =
+    if !state.daftarLahan.exists(_.id == lahan.id) then Left(s"Lahan ID '${lahan.id}' tidak ditemukan.")
+    else if lahan.nama.isBlank then Left("Nama lahan wajib diisi.")
+    else if lahan.luasHa <= 0 then Left("Luas lahan harus lebih dari 0 Ha.")
+    else Right(state.copy(daftarLahan = state.daftarLahan.map(existing => if existing.id == lahan.id then lahan else existing)))
+
   def hapusLahan(state: AppState, idLahan: String): Either[String, AppState] =
     if !state.daftarLahan.exists(_.id == idLahan) then Left(s"Lahan ID '$idLahan' tidak ditemukan.")
     else Right(state.copy(daftarLahan = state.daftarLahan.filterNot(_.id == idLahan)))
@@ -118,6 +124,15 @@ object AgriLogic:
   def totalPendapatanPeriode(state: AppState): Double =
     val panenIds = saring(state.daftarPanen)(_.periodeId == state.periodeAktifId).map(_.id).toSet
     hitungSemua(saring(state.daftarPenjualan)(j => panenIds.contains(j.panenId)))(_.nilaiPenjualan).sum
+
+  def pendapatanPerLahan(state: AppState, lahanId: String): Double =
+    val panenIds = saring(state.daftarPanen)(
+      p => p.periodeId == state.periodeAktifId && p.lahanId == lahanId
+    ).map(_.id).toSet
+    hitungSemua(saring(state.daftarPenjualan)(j => panenIds.contains(j.panenId)))(_.nilaiPenjualan).sum
+
+  def labaBersihPerLahan(state: AppState, lahanId: String): Double =
+    pendapatanPerLahan(state, lahanId) - biayaPerLahan(state, lahanId)
 
   def labaBersihPeriode(state: AppState): Double =
     totalPendapatanPeriode(state) - totalBiayaPeriode(state)
