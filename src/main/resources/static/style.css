@@ -337,6 +337,74 @@ h2 {
   gap: 18px;
 }
 
+.cost-grid {
+  grid-template-columns: minmax(320px, 0.72fr) minmax(0, 1.28fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.transaction-grid {
+  grid-template-columns: minmax(320px, 0.72fr) minmax(0, 1.28fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.transaction-grid > .panel {
+  min-width: 0;
+  width: 100%;
+}
+
+.transaction-grid #harvest-form,
+.transaction-grid #sales-form {
+  max-width: 420px;
+}
+
+.transaction-grid .card-list {
+  min-width: 0;
+}
+
+.transaction-grid .mini-card {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.transaction-grid .mini-card strong,
+.transaction-grid .mini-card span,
+.transaction-grid .mini-card small {
+  line-height: 1.45;
+  white-space: normal;
+}
+
+.cost-grid > .panel {
+  min-width: 0;
+  width: 100%;
+}
+
+.cost-grid #cost-form {
+  max-width: 420px;
+}
+
+.cost-grid .cost-panel {
+  max-width: none;
+}
+
+.cost-grid .table-wrap {
+  width: 100%;
+  max-width: 100%;
+}
+
+.cost-grid .table-wrap table {
+  table-layout: fixed;
+}
+
+.cost-grid .table-wrap th,
+.cost-grid .table-wrap td {
+  overflow-wrap: anywhere;
+  word-break: normal;
+  white-space: normal;
+  line-height: 1.45;
+}
+
 .about-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -687,6 +755,25 @@ select:focus {
   .content-grid,
   .about-grid {
     grid-template-columns: 1fr;
+  }
+
+  .cost-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .transaction-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .transaction-grid #harvest-form,
+  .transaction-grid #sales-form {
+    max-width: none;
+  }
+
+  .cost-grid #cost-form {
+    max-width: none;
   }
 
   .field-detail {
