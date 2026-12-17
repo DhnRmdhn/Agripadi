@@ -1,139 +1,202 @@
 # AgriPadi
 
-AgriPadi adalah aplikasi web manajemen produksi padi berbasis **Scala 3**, **Cask**,
-SQLite, HTML, CSS, dan JavaScript. Sistem mengelola lahan, biaya, panen, distribusi,
-penjualan, stok gudang, kualitas padi, serta target produksi.
+AgriPadi adalah aplikasi manajemen produksi padi berbasis **Scala 3**. Aplikasi
+menyediakan antarmuka web menggunakan Cask serta antarmuka CLI sederhana.
+Data disimpan di SQLite dan dapat digunakan kembali setelah aplikasi dijalankan
+kembali.
+
+## Teknologi
+
+- Scala 3.9.0
+- sbt 1.13.0
+- Cask 0.9.7
+- SQLite melalui `sqlite-jdbc`
+- HTML, CSS, dan JavaScript
 
 ## Persyaratan
 
-- Java Development Kit (JDK) 21
-- sbt 1.13 atau versi yang ditentukan proyek
-- Koneksi internet saat pertama kali mengunduh dependency
+- JDK 21
+- sbt 1.13.0
+- Browser modern
+- Koneksi internet saat dependency pertama kali diunduh
+
+Periksa instalasi dari terminal:
+
+```powershell
+java -version
+sbt --version
+```
 
 ## Menjalankan Aplikasi Web
 
-Buka terminal pada folder proyek, lalu jalankan:
+1. Buka terminal di folder utama proyek.
+2. Jalankan aplikasi:
 
 ```powershell
 sbt run
 ```
 
-Setelah server berjalan, buka:
+3. Tunggu server Cask aktif, lalu buka:
 
 ```text
 http://localhost:8080
 ```
 
-Login awal:
+4. Masuk menggunakan akun awal:
 
 ```text
 Username: admin
 Password: admin
 ```
 
-Tekan `Ctrl + C` untuk menghentikan server.
+Tekan `Ctrl+C` pada terminal untuk menghentikan server.
 
-## Database dan Dataset
+Database dan tabel SQLite akan dibuat otomatis pada:
 
-- Data aplikasi disimpan permanen pada `data/agripadi.db`.
-- Database dibuat otomatis saat aplikasi pertama dijalankan.
-- Dataset harga gabah berada pada `src/main/resources/data/harga-gabah.csv`.
-- Harga patokan diambil dari bulan Desember 2024 untuk GKP, GKG, dan GKL.
-- Harga patokan dapat diedit pada formulir penjualan sebelum transaksi disimpan.
+```text
+data/agripadi.db
+```
 
-## Menjalankan CLI Lama
+## Menjalankan CLI
 
-Program CLI tetap tersedia dan dapat dijalankan secara terpisah:
+Versi CLI lama tetap tersedia sebagai alternatif. Jalankan dari folder proyek:
 
 ```powershell
 sbt "runMain cli.run"
 ```
 
+CLI menggunakan data awal sementara di memori dan tidak terhubung ke perubahan
+yang disimpan pada database web. Gunakan aplikasi web sebagai antarmuka utama.
+
+## Fitur Utama
+
+### Autentikasi
+
+- Login dengan akun admin.
+- Penyimpanan sesi melalui cookie.
+- Logout dan perlindungan halaman serta API setelah masuk.
+
+### Dashboard
+
+- Ringkasan target panen, total panen, biaya, pendapatan, laba, dan HPP.
+- Persentase pencapaian target produksi.
+- Estimasi musim produksi menuju target.
+- Ringkasan stok gudang berdasarkan GKP, GKG, dan GKL.
+- Ringkasan produktivitas serta laba bersih setiap lahan.
+
+### Manajemen Lahan
+
+- Melihat daftar lahan beserta luas, lokasi, dan keterangan.
+- Menambah lahan baru.
+- Mengubah data lahan.
+- Menghapus lahan.
+- Melihat hasil panen, distribusi, produktivitas, dan laba per lahan.
+- Menghitung perkiraan kebutuhan pupuk dan benih berdasarkan luas lahan.
+
+### Pencatatan Biaya
+
+- Mencatat biaya untuk lahan tertentu atau biaya umum.
+- Mendukung kategori pupuk, tenaga kerja, dan perawatan.
+- Menampilkan tanggal, lahan, kategori, keterangan, dan nominal.
+- Menghitung total biaya dan biaya per lahan secara otomatis.
+
+### Pencatatan Panen
+
+- Memilih lahan dan kualitas gabah: GKP, GKG, atau GKL.
+- Mencatat berat panen dalam kilogram.
+- Mengatur target panen dan persentase distribusi.
+- Membagi panen otomatis menjadi bagian distribusi penjualan dan stok gudang.
+- Menggunakan harga patokan CSV sebagai harga awal.
+
+### Penjualan
+
+- Melakukan penjualan dari stok gudang yang masih tersedia.
+- Memilih batch panen dan kualitas gabah.
+- Mengatur jumlah serta harga penjualan.
+- Mengurangi stok gudang berdasarkan transaksi.
+- Memperbarui pendapatan dan laba dashboard.
+
+### Gudang dan Kualitas Gabah
+
+- Menampilkan total stok aktif beserta berat GKP, GKG, dan GKL.
+- Menampilkan harga patokan gabah bulan Desember 2024.
+- Memisahkan stok berdasarkan batch panen dan kualitas.
+
+### Halaman Tambahan
+
+- `/about` berisi penjelasan dan petunjuk penggunaan aplikasi.
+
 ## Halaman Web
 
 | Halaman | Fungsi |
 | --- | --- |
-| `/login` | Login pertama kali |
-| `/dashboard` | Ringkasan target, distribusi, biaya, penjualan, dan stok |
-| `/fields` | CRUD daftar lahan dan detail produktivitas |
-| `/cost` | Catat biaya dan lihat rincian biaya |
-| `/harvest` | Catat panen dengan kualitas dan distribusi otomatis |
-| `/sales` | Jual sisa stok gudang dengan patokan harga kualitas |
-| `/warehouse` | Lihat total stok dan berat per kualitas |
-| `/about` | Pengenalan umum aplikasi dan penjelasan fungsi fitur |
+| `/login` | Masuk ke aplikasi |
+| `/dashboard` | Ringkasan produksi, keuangan, stok, dan lahan |
+| `/fields` | CRUD lahan dan produktivitas |
+| `/cost` | Catat serta lihat rincian biaya |
+| `/harvest` | Catat panen dan distribusi otomatis |
+| `/sales` | Catat penjualan dari stok gudang |
+| `/warehouse` | Lihat stok gabah berdasarkan kualitas |
+| `/about` | Informasi dan penjelasan fitur |
+
+## Konfigurasi Database dan Harga
+
+Data aplikasi tersimpan permanen di `data/agripadi.db`. Database, data awal,
+tabel, akun admin, dan harga kualitas diinisialisasi saat aplikasi dimulai.
+
+Dataset harga gabah berada pada:
+
+```text
+src/main/resources/data/harga-gabah.csv
+```
+
+Aplikasi membaca harga bulan Desember 2024 untuk GKP, GKG, dan GKL. Harga
+gabah yang diisi pada formulir panen atau penjualan dapat disesuaikan sebelum
+transaksi disimpan.
+
+Untuk menggunakan lokasi database lain, jalankan aplikasi dengan property:
+
+```powershell
+sbt "-Dagripadi.db=C:\path\ke\agripadi.db" run
+```
 
 ## Struktur Proyek
 
 ```text
-src/
-└── main/
-    ├── resources/
-    │   ├── static/
-    │   │   ├── app.js       # Interaksi frontend
-    │   │   └── style.css    # Styling dashboard
-    │   └── templates/       # Halaman login dan fitur
-    └── scala/
-        ├── cli/             # Program CLI lama
-        ├── logic/           # Fungsi perhitungan fungsional
-        ├── model/           # Model data immutable
-        ├── repository/      # SQLite dan import dataset CSV
-        └── web/             # Server Cask dan endpoint API
+src/main/
+├── resources/
+│   ├── static/
+│   │   ├── app.js
+│   │   └── style.css
+│   ├── templates/
+│   │   ├── dashboard.html
+│   │   ├── fields.html
+│   │   ├── cost.html
+│   │   ├── harvest.html
+│   │   ├── sales.html
+│   │   ├── warehouse.html
+│   │   └── about.html
+│   └── data/harga-gabah.csv
+└── scala/
+    ├── cli/cliapp.scala
+    ├── logic/agrilogic.scala
+    ├── model/agrimodel.scala
+    ├── repository/DatabaseStore.scala
+    └── web/AgripadiServer.scala
 ```
 
-## Mengedit Tampilan
-
-Tampilan dapat diedit secara langsung tanpa mengubah backend:
+## Mengubah Tampilan
 
 - Struktur halaman: `src/main/resources/templates/`
-- Warna, tata letak, dan desain responsif: `src/main/resources/static/style.css`
-- Perilaku dashboard dan pemanggilan API: `src/main/resources/static/app.js`
+- Tampilan dan responsivitas: `src/main/resources/static/style.css`
+- Interaksi dashboard dan pemanggilan API:
+  `src/main/resources/static/app.js`
 
-Setelah mengubah file tampilan, jalankan ulang `sbt run` agar resource terbaru
-dibaca oleh server.
-
-## Endpoint API Utama
-
-Semua endpoint API mengembalikan JSON. Respons berhasil menggunakan format
-`{"ok": true, "data": ...}` dan respons gagal menggunakan
-`{"ok": false, "error": "..."}`.
-
-| Method | Endpoint | Fungsi |
-| --- | --- | --- |
-| `POST` | `/api/login` | Login dan membuat sesi |
-| `POST` | `/api/logout` | Logout |
-| `GET` | `/api/dashboard` | Mengambil ringkasan dan daftar lahan |
-| `POST` | `/api/lahan` | Menambah lahan |
-| `PUT` | `/api/lahan/:id` | Mengubah lahan |
-| `DELETE` | `/api/lahan/:id` | Menghapus lahan |
-| `POST` | `/api/parameter` | Mengubah target panen dan persentase distribusi |
-| `POST` | `/api/panen` | Mencatat panen dan distribusi otomatis |
-| `POST` | `/api/penjualan` | Menjual sisa stok gudang |
-| `POST` | `/api/biaya` | Mencatat biaya |
-
-## Fitur Dashboard Web
-
-Dashboard web mencakup fitur operasional yang sebelumnya tersedia di CLI:
-
-- **Fitur 4 - Catat Biaya:** memilih lahan atau biaya umum, lalu mencatat pupuk,
-  tenaga kerja, atau perawatan.
-- **Fitur 5 - Rincian Biaya:** menampilkan tabel biaya periode aktif beserta
-  tanggal, lahan, kategori, keterangan, dan nominal.
-- **Daftar Lahan:** halaman khusus untuk menambah, mengubah, menghapus, serta
-  melihat produktivitas dan total distribusi setiap lahan.
-- **Fitur 6 - Catat Panen:** memilih lahan, kualitas, dan memasukkan jumlah hasil panen.
-  Persentase distribusi yang aktif akan otomatis dijual dengan harga yang
-  dimasukkan, sedangkan sisanya masuk stok gudang.
-- **Fitur 7 - Catat Penjualan:** memilih batch panen yang masih memiliki stok,
-  kualitas padi, dan harga patokan. Penjualan manual hanya dapat mengambil stok
-  gudang yang tersisa setelah distribusi otomatis.
-- **Stok Gudang:** menampilkan total stok dan berat GKP, GKG, serta GKL.
-
-Setiap transaksi akan memperbarui ringkasan dashboard, laba, stok, dan detail
-lahan secara otomatis.
+Setelah mengubah resource tampilan, jalankan ulang `sbt run`.
 
 ## Perintah Pengembangan
 
-Kompilasi proyek:
+Kompilasi:
 
 ```powershell
 sbt compile
@@ -143,4 +206,10 @@ Menjalankan pengujian:
 
 ```powershell
 sbt test
+```
+
+Menjalankan ulang untuk pengembangan:
+
+```powershell
+sbt run
 ```
